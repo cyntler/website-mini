@@ -13,7 +13,7 @@
   "license": "MIT",
   "scripts": {
     "start": "parcel ./src/index.html",
-    "build": "rimraf ./dist && node ./scripts/build.mjs --url=https://www.cyntler.com",
+    "build": "rimraf ./dist && node ./scripts/build.mjs --url=https://cyntler.com",
     "build:parcel": "parcel build ./src/index.html",
     "release": "release-it"
   },

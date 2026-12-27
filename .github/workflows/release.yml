@@ -5,28 +5,37 @@ on:
     tags:
       - '*'
 
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
   release:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
       - name: Release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v2
       - name: Setup Node.js environment
-        uses: actions/setup-node@v2.4.1
+        uses: actions/setup-node@v4
         with:
           node-version: 20
       - name: Install dependencies
-        run: npm i
+        run: npm ci
       - name: Build the website
-        run: npm run build -- --public-url https://www.cyntler.com
-      - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v1
+        run: npm run build
+      - name: Upload the website
+        uses: actions/upload-pages-artifact@v3
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: eu-west-1
-      - name: S3 Sync
-        run: aws s3 sync --delete ./dist s3://${{ secrets.AWS_S3_BUCKET_NAME }}
-      - name: CloudFront Invalidation
-        run: aws cloudfront create-invalidation --distribution-id=${{ secrets.AWS_CLOUDFRONT_DISTRIBUTION_ID }} --paths "/*"
+          path: ./dist
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

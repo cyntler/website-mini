@@ -13,5 +13,5 @@
 - Gdy użytkownik zleci wydanie, np. napisze „gotowe, release”, uruchom `npm run release` bez ponownego pytania o zgodę. To polecenie jest autoryzacją utworzenia i wypchnięcia wydania na GitHub oraz publikacji strony przez GitHub Actions.
 - Przed wydaniem upewnij się, że zmiany zadania są sprawdzone i zacommitowane. Jeśli użytkownik nie poda numeru wersji, dla drobnych zmian wybierz podbicie `patch` w procedurze `release-it`.
 - Doprowadź wydanie do końca: aktualizacja wersji, commit wydania, tag `v${version}`, push na GitHub i utworzenie GitHub Release, zgodnie z `.release-it.json`.
-- Push nowego tagu uruchamia `.github/workflows/release.yml`. Workflow buduje stronę, synchronizuje ją do S3 i unieważnia cache CloudFront.
+- Push nowego tagu uruchamia `.github/workflows/release.yml`. Workflow buduje stronę i publikuje ją na GitHub Pages pod adresem `https://cyntler.com`.
 - Sprawdź, czy nowy tag trafił na GitHub i czy uruchomiony workflow zakończył się sukcesem. Podaj użytkownikowi numer wydania i link do jego uruchomienia. Jeśli wystąpi błąd, wskaż etap i przyczynę; nie zgłaszaj udanej publikacji bez potwierdzenia.
