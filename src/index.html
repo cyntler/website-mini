@@ -4,6 +4,30 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        var saved = null;
+        try {
+          saved = localStorage.getItem('lang');
+        } catch (error) {}
+        var preferred =
+          saved || (navigator.languages || [])[0] || navigator.language || '';
+        // Only the default page redirects, so direct links to /pl/ always work.
+        if (
+          document.documentElement.lang === 'en' &&
+          /^pl\b/i.test(preferred)
+        ) {
+          location.replace('/pl/' + location.search + location.hash);
+        }
+        document.addEventListener('click', function (event) {
+          var link = event.target.closest('[data-lang]');
+          if (!link) return;
+          try {
+            localStorage.setItem('lang', link.getAttribute('data-lang'));
+          } catch (error) {}
+        });
+      })();
+    </script>
     <meta name="msapplication-TileColor" content="#000000" />
     <meta name="color-scheme" content="light dark" />
     <meta
@@ -18,8 +42,12 @@
     />
     <meta property="og:title" content="{{ siteTitle }}" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://cyntler.com" />
+    <meta property="og:url" content="{{ pageUrl }}" />
     <meta property="og:image" content="./assets/favicon-280x280.png" />
+    <link rel="canonical" href="{{ pageUrl }}" />
+    <link rel="alternate" hreflang="en" href="https://cyntler.com/" />
+    <link rel="alternate" hreflang="pl" href="https://cyntler.com/pl/" />
+    <link rel="alternate" hreflang="x-default" href="https://cyntler.com/" />
     <link rel="manifest" href="./site.webmanifest" />
     <link
       id="favicon-ico"
@@ -77,7 +105,16 @@
     <title>{{ siteTitle }}</title>
   </head>
   <body>
-    <a href="/">
+    <nav class="languages" aria-label="{{ languagesLabel }}">
+      <a href="https://cyntler.com/" lang="en" hreflang="en" data-lang="en"
+        >EN</a
+      >
+      /
+      <a href="https://cyntler.com/pl/" lang="pl" hreflang="pl" data-lang="pl"
+        >PL</a
+      >
+    </nav>
+    <a href="{{ pageUrl }}">
       <picture>
         <source
           srcset="./assets/logo-white.svg"

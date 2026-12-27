@@ -90,3 +90,27 @@ p {
   padding: 0.5rem;
   color: var(--color-delicate);
 }
+
+.languages {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: var(--font-size-small);
+  padding: 0.5rem;
+  color: var(--color-delicate);
+
+  a {
+    padding: 0.5rem 0.25rem;
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-secondary);
+    }
+  }
+}
+
+html[lang='en'] .languages a[lang='en'],
+html[lang='pl'] .languages a[lang='pl'] {
+  color: var(--color-secondary);
+}

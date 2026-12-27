@@ -20,6 +20,13 @@ variables in `src/index.scss`; the dark background is also set as `theme-color` 
 `src/index.html`. The page logo is black (`logo.svg`) in the light theme and
 white (`logo-white.svg`) in the dark theme.
 
+## Languages
+
+The English page is the default and the Polish one is published under `/pl/`. An
+inline script in `src/index.html` redirects visitors whose preferred browser
+language is Polish from the English page to `/pl/`. A choice made with the EN / PL
+switcher is stored in `localStorage` and takes precedence.
+
 ## Favicons
 
 The square black logo is the default icon. The SVG also contains a dark-mode
