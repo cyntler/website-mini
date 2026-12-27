@@ -5,7 +5,17 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="msapplication-TileColor" content="#000000" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="theme-color"
+      content="#ffffff"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#18191b"
+      media="(prefers-color-scheme: dark)"
+    />
     <meta property="og:title" content="{{ siteTitle }}" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://cyntler.com" />
@@ -67,7 +77,15 @@
     <title>{{ siteTitle }}</title>
   </head>
   <body>
-    <a href="/"><img src="./assets/logo.svg" alt="{{ titleAboutMe }}" /></a>
+    <a href="/">
+      <picture>
+        <source
+          srcset="./assets/logo-white.svg"
+          media="(prefers-color-scheme: dark)"
+        />
+        <img src="./assets/logo.svg" alt="{{ titleAboutMe }}" />
+      </picture>
+    </a>
     <h1>{{ titleAboutMe }}</h1>
     <p>{{{ myHistoryContent }}}</p>
     <p>{{{ whatDoContent }}}</p>

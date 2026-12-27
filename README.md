@@ -13,6 +13,13 @@ I highly recommend this tool, it's fun to work with!
 
 <a href="https://www.figma.com/file/UjtPCXBBOQmR4cU5zhPyLU/Website-Mini?node-id=0%3A1" target="_blank">Take a look!</a>
 
+## Themes
+
+The page follows the system light or dark preference. Theme colors are CSS
+variables in `src/index.scss`; the dark background is also set as `theme-color` in
+`src/index.html`. The page logo is black (`logo.svg`) in the light theme and
+white (`logo-white.svg`) in the dark theme.
+
 ## Favicons
 
 The square black logo is the default icon. The SVG also contains a dark-mode
