@@ -15,10 +15,17 @@ I highly recommend this tool, it's fun to work with!
 
 ## Themes
 
-The page follows the system light or dark preference. Theme colors are CSS
-variables in `src/index.scss`; the dark background is also set as `theme-color` in
-`src/index.html`. The page logo is black (`logo.svg`) in the light theme and
-white (`logo-white.svg`) in the dark theme.
+The switcher next to EN / PL offers a light, a dark and a system theme. System is
+the default and follows the device preference, including live changes. The choice
+is stored in `localStorage` under `cyntler-theme`, applies to both language
+versions and is synchronized between open tabs.
+
+An inline script in the `<head>` of `src/index.html` sets `data-theme` on `<html>`
+before the first render, so the wrong theme never flashes. It also updates the
+`theme-color` tags. Theme colors, `color-scheme` and the logo variant (black
+`logo.svg` or white `logo-white.svg`) depend on that attribute in
+`src/index.scss`. Without JavaScript the page follows the system preference and
+the switcher is hidden. Favicons always follow the system preference.
 
 ## Languages
 

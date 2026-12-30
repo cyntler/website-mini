@@ -1,3 +1,17 @@
+@mixin dark-theme {
+  --color-primary: #18191b;
+  --color-secondary: #ffffff;
+  --color-soft: #303135;
+
+  .logo-light {
+    display: none;
+  }
+
+  .logo-dark {
+    display: block;
+  }
+}
+
 :root {
   color-scheme: light dark;
   --font-family-lato: 'Lato', sans-serif;
@@ -7,6 +21,7 @@
   --color-primary: #ffffff;
   --color-secondary: #000000;
   --color-delicate: #878787;
+  --color-soft: #f1f1f1;
   --body-padding: 6vw;
   --logo-width: 2.25rem;
   --heading-margin-top: 3.5rem;
@@ -15,11 +30,27 @@
   --paragraph-line-height: 1.85rem;
 }
 
+.logo-light {
+  display: block;
+}
+
+.logo-dark {
+  display: none;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
-    --color-primary: #18191b;
-    --color-secondary: #ffffff;
+  :root:not([data-theme='light']) {
+    @include dark-theme;
   }
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  @include dark-theme;
 }
 
 * {
@@ -50,7 +81,6 @@ a {
   display: inline-block;
 
   img {
-    display: block;
     width: var(--logo-width);
     border: 0;
   }
@@ -91,10 +121,85 @@ p {
   color: var(--color-delicate);
 }
 
-.languages {
+.controls {
   position: absolute;
   top: 0;
   right: 0;
+  display: flex;
+  align-items: center;
+}
+
+// Without JavaScript the page follows the system and the switcher is hidden.
+:root:not([data-theme]) .themes {
+  display: none;
+}
+
+.themes {
+  display: flex;
+  gap: 0.1rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  label {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    color: var(--color-delicate);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--color-secondary);
+    }
+
+    &:has(:checked) {
+      color: var(--color-secondary);
+      background-color: var(--color-soft);
+    }
+
+    &:has(:focus-visible) {
+      outline: 2px solid var(--color-secondary);
+      outline-offset: 1px;
+    }
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  svg {
+    width: 1.05rem;
+    height: 1.05rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.languages {
+  flex: none;
   font-size: var(--font-size-small);
   padding: 0.5rem;
   color: var(--color-delicate);
