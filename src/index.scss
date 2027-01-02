@@ -97,13 +97,12 @@ p {
   width: 100%;
   max-width: var(--paragraph-max-width);
   margin: var(--paragraph-margin-top) 0 0 0;
-  font-weight: lighter;
+  font-weight: normal;
   line-height: var(--paragraph-line-height);
   text-align: justify;
 
   a {
     color: var(--color-secondary);
-    font-weight: normal;
     text-decoration: none;
 
     &:hover {
